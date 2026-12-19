@@ -85,16 +85,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js postal-codes.js shop-config.js payment-return.html cookie-consent.js privacy-policy.html _site/
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            styles.css
-            app.js
-            postal-codes.js
-            shop-config.js
-            payment-return.html
+          path: _site/
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
