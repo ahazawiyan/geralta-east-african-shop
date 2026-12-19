@@ -1,0 +1,17 @@
+services:
+  shop:
+    build: .
+    ports:
+      - "${GHERALTA_PORT:-8080}:80"
+    environment:
+      GHERALTA_ENVIRONMENT: development
+      GHERALTA_MOLLIE_API_KEY: ${GHERALTA_MOLLIE_API_KEY:-}
+      GHERALTA_FRONTEND_ORIGIN: ${GHERALTA_FRONTEND_ORIGIN:-http://localhost:8080}
+      GHERALTA_PUBLIC_API_BASE_URL: ${GHERALTA_PUBLIC_API_BASE_URL:-}
+      GHERALTA_DB_PATH: /var/lib/gheralta/orders.sqlite
+    volumes:
+      - shop-orders:/var/lib/gheralta
+    restart: unless-stopped
+
+volumes:
+  shop-orders:

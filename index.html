@@ -21,6 +21,7 @@
       <a href="#shop">Shop</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="privacy-policy.html">Privacy</a>
     </nav>
 
     <button class="cart-button" id="cart-toggle" aria-label="Open shopping cart">
@@ -121,6 +122,7 @@
     <a class="footer-brand" href="#">Gheralta</a>
     <span>Changing the way you eat.</span>
     <span>© <span id="year"></span> Gheralta</span>
+    <span class="footer-legal-links"><a href="privacy-policy.html">Privacy &amp; cookies</a><button type="button" id="cookie-settings-open">Cookie settings</button></span>
   </footer>
 
   <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" hidden>
@@ -142,6 +144,7 @@
     
     <form id="checkout-form" hidden>
       <h3>Delivery details</h3>
+    <p class="privacy-short-note">We use these details to process and deliver your order. See our <a href="privacy-policy.html">Privacy &amp; cookies notice</a> for what we store, how long we keep it, and how to request deletion.</p>
     <p class="required-note">
       Fields marked <span class="required-star">*</span> are mandatory.
     </p>
@@ -235,8 +238,34 @@
   </aside>
 
   <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-banner-title" hidden>
+    <div>
+      <h2 id="cookie-banner-title">Your cookie choice</h2>
+      <p>We use essential storage to remember your choice. With your permission, Google Analytics can use analytics cookies to help us understand site visits. You can change your choice at any time. <a href="privacy-policy.html#cookies">Read our cookie information</a>.</p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="secondary-button" id="cookie-reject">Reject analytics</button>
+      <button type="button" class="secondary-button" id="cookie-manage">Settings</button>
+      <button type="button" class="primary-button" id="cookie-accept">Accept analytics</button>
+    </div>
+  </section>
+  <dialog class="cookie-dialog" id="cookie-dialog" aria-labelledby="cookie-dialog-title">
+    <form method="dialog" id="cookie-preferences-form">
+      <h2 id="cookie-dialog-title">Cookie settings</h2>
+      <p>Essential storage remembers your cookie choice and is always on. Analytics is optional and stays off until you opt in.</p>
+      <label class="cookie-toggle">
+        <input type="checkbox" id="analytics-consent">
+        <span><strong>Analytics cookies</strong><small>Google Analytics 4 may measure page visits, browser/device information and approximate location. The analytics tag loads only after you opt in.</small></span>
+      </label>
+      <div class="cookie-actions">
+        <button type="button" class="secondary-button" id="cookie-dialog-reject">Reject analytics</button>
+        <button type="button" class="primary-button" id="cookie-save">Save choice</button>
+      </div>
+    </form>
+  </dialog>
   <script src="postal-codes.js"></script>
   <script src="shop-config.js"></script>
+  <script src="cookie-consent.js"></script>
   <script src="app.js"></script>
 </body>
 

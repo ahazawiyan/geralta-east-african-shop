@@ -629,6 +629,46 @@ footer span:last-child {
     }
 }
 
+@media (max-width: 800px) {
+    .cookie-banner {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .cookie-banner .cookie-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    footer {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 22px 6vw;
+    }
+
+    footer span:last-child {
+        margin-left: 0;
+    }
+
+    .footer-legal-links {
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+
+    .cookie-banner {
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        padding: 16px;
+    }
+
+    .cookie-banner .cookie-actions > button {
+        flex: 1 1 120px;
+    }
+}
+
 .cart-panel[hidden],
 .cart-backdrop[hidden] {
     display: none;
@@ -904,6 +944,182 @@ footer span:last-child {
 #back-to-cart {
     width: 100%;
     margin-top: 12px;
+}
+
+.privacy-short-note {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.privacy-short-note a,
+.legal-content a:not(.primary-button) {
+    color: var(--green2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.footer-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.footer-legal-links button,
+.legal-content button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green2);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.cookie-banner {
+    position: fixed;
+    z-index: 40;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    box-shadow: 0 12px 40px #10251c2e;
+}
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+.cookie-banner h2,
+.cookie-dialog h2 {
+    margin: 0 0 7px;
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.cookie-banner p,
+.cookie-dialog p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.cookie-banner p a {
+    color: var(--green2);
+    text-decoration: underline;
+}
+
+.cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cookie-actions .primary-button,
+.cookie-actions .secondary-button {
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.cookie-dialog {
+    width: min(520px, calc(100vw - 32px));
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 16px 55px #10251c40;
+}
+
+.cookie-dialog::backdrop {
+    background: #10251c88;
+}
+
+.cookie-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+}
+
+.cookie-toggle input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--green);
+}
+
+.cookie-toggle strong,
+.cookie-toggle small {
+    display: block;
+}
+
+.cookie-toggle small {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.legal-content {
+    width: min(820px, 88vw);
+    margin: 0 auto;
+    padding: 56px 0 72px;
+}
+
+.legal-content h1 {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 52px);
+    line-height: 1.12;
+}
+
+.legal-content h2 {
+    margin: 32px 0 10px;
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.legal-content p,
+.legal-content li {
+    font-size: 15px;
+}
+
+.legal-content li + li {
+    margin-top: 7px;
+}
+
+.legal-updated {
+    margin-top: 0;
+    color: var(--muted);
+    font-size: 12px !important;
+}
+
+.legal-footer {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+}
+
+.legal-footer a:last-child {
+    color: var(--green2);
+    text-decoration: underline;
 }
 
 .required-star {
