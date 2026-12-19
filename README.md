@@ -5,6 +5,20 @@ A clean, responsive starter website for an East African shop. It includes produc
 ## Run the storefront locally
 Serve the files over HTTP (for example, `py -m http.server 8000`) and open `http://127.0.0.1:8000`. Opening `index.html` directly with `file://` will not support the checkout API request.
 
+## Run with Docker
+Install Docker Desktop, then from the repository folder run:
+
+```sh
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The storefront and PHP API run in the same Apache container, and orders are stored in the persistent `shop-orders` Docker volume. Check the API and database with `http://localhost:8080/api/health.php`. Stop the container with `Ctrl+C`; run `docker compose down` to remove the container while keeping orders. To remove orders too, run `docker compose down --volumes`.
+
+The storefront works without payment credentials. To enable Mollie test checkout, set `GHERALTA_MOLLIE_API_KEY` to a Mollie test key and `GHERALTA_PUBLIC_API_BASE_URL` to the public HTTPS URL that forwards to this container (for example, an HTTPS tunnel). The webhook must be reachable by Mollie. If you change the host port, also set `GHERALTA_FRONTEND_ORIGIN` to the matching `http://localhost:<port>` origin. Keep keys in a local `.env` file and never commit it.
+
+## Privacy, cookies, and analytics
+The shop asks for an explicit choice before loading Google Analytics 4. The Measurement ID is configured in `window.GHERALTA_GA4_ID` in `shop-config.js`. The cookie settings remain available in the footer, and visitors can reject or withdraw analytics consent. For Docker, rebuild with `docker compose up --build` after changing the ID. Checkout data and deletion requests are described in `privacy-policy.html`; requests go to `contact@gheralta-brussels.be` and may be limited by statutory recordkeeping duties.
+
 ## Checkout and Mollie test setup
 The production storefront and PHP API are intended to run on Hostinger at `https://gheralta-brussels.be`. `shop-config.js` uses that same origin on the production domain; GitHub Pages is a static preview with checkout disabled. The front-end sends only product IDs and quantities; the API recalculates prices, Belgian postcode/municipality matching, delivery, VAT, and the Mollie amount.
 

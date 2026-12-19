@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+private/
+gheralta-private-config.php
+api/gheralta-private-config.php
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+api/storage/
